@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo4j Graph Explorer</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <!-- Full-viewport canvas stage -->
+  <main id="stage" class="stage" aria-label="Area grafo interattivo">
+    <div id="cy" class="cy-canvas" role="application" aria-label="Grafo Neo4j"></div>
+    <div id="badge-layer" class="badge-layer" aria-hidden="false"></div>
+
+    <!-- Subtle empty state (hidden automatically when graph has nodes) -->
+    <div id="empty-hint" class="empty-hint" aria-live="polite">
+      <div class="empty-hint__card">
+        <svg class="empty-hint__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="6" cy="12" r="2.75"/>
+          <circle cx="18" cy="6" r="2.75"/>
+          <circle cx="18" cy="18" r="2.75"/>
+          <path d="M8.5 10.8 15.5 7.2M8.5 13.2l7 3.6"/>
+        </svg>
+        <p class="empty-hint__text">Cerca un'entità o scegli un <strong>Preset Multi-Hop</strong> in alto a sinistra per iniziare.</p>
+        <p class="empty-hint__sub">Click su un nodo per le proprietà · Tasto destro o <strong>+</strong> per espandere le relazioni</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Compact floating micro-toolbar (top-left) -->
+  <header class="toolbar" role="toolbar" aria-label="Strumenti grafo">
+    <!-- Entity Search -->
+    <div class="search-box" id="search-box">
+      <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/>
+        <path d="m20 20-3.5-3.5"/>
+      </svg>
+      <input
+        id="entity-search"
+        class="search-box__input"
+        type="search"
+        placeholder="Cerca entità…"
+        autocomplete="off"
+        spellcheck="false"
+        aria-label="Cerca entità"
+        aria-autocomplete="list"
+        aria-controls="search-dropdown"
+        aria-expanded="false"
+      >
+      <div id="search-dropdown" class="search-dropdown" role="listbox" hidden></div>
+    </div>
+
+    <span class="toolbar__sep" aria-hidden="true"></span>
+
+    <!-- Multi-Hop Presets -->
+    <div class="preset-box">
+      <select id="preset-select" class="preset-select" aria-label="Preset Multi-Hop" title="Carica un preset Multi-Hop">
+        <option value="">Preset Multi-Hop…</option>
+      </select>
+    </div>
+
+    <span class="toolbar__sep" aria-hidden="true"></span>
+
+    <!-- Schema overview button -->
+    <button
+      id="btn-schema"
+      class="tool-btn tool-btn--label"
+      type="button"
+      title="Mostra schema del grafo (MetaGraph + tipi)"
+      aria-label="Mostra schema del grafo"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="3" y="3" width="6" height="6" rx="1"/>
+        <rect x="15" y="3" width="6" height="6" rx="1"/>
+        <rect x="9" y="15" width="6" height="6" rx="1"/>
+        <path d="M9 6h6"/>
+        <path d="M6 9v3a2 2 0 0 0 2 2h4"/>
+        <path d="M18 9v3a2 2 0 0 1-2 2h-4v1"/>
+      </svg>
+      <span>Schema</span>
+    </button>
+
+    <!-- Cypher popover trigger -->
+    <button
+      id="btn-cypher"
+      class="tool-btn tool-btn--label"
+      type="button"
+      title="Esegui query Cypher (read-only)"
+      aria-haspopup="dialog"
+      aria-expanded="false"
+      aria-controls="cypher-popover"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <polyline points="4 17 10 11 4 5"/>
+        <line x1="12" y1="19" x2="20" y2="19"/>
+      </svg>
+      <span>Cypher</span>
+    </button>
+
+    <!-- Recompute layout with smooth transition -->
+    <button
+      id="btn-relayout"
+      class="tool-btn"
+      type="button"
+      title="Ricalcola layout"
+      aria-label="Ricalcola layout"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="6" cy="6" r="2.5"/>
+        <circle cx="18" cy="7" r="2.5"/>
+        <circle cx="12" cy="18" r="2.5"/>
+        <path d="M8.2 7.2 15.6 7"/>
+        <path d="M7.4 8.2 10.8 15.8"/>
+        <path d="M16.7 9.2 13.2 15.8"/>
+      </svg>
+    </button>
+
+    <!-- Physics / Position lock toggle -->
+    <button
+      id="btn-lock"
+      class="tool-btn"
+      type="button"
+      title="Blocca posizioni nodi"
+      aria-label="Blocca posizioni nodi"
+      aria-pressed="false"
+    >
+      <svg class="icon-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <rect x="4" y="11" width="16" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 7.6-1.7"/>
+      </svg>
+      <svg class="icon-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" hidden>
+        <rect x="4" y="11" width="16" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+      </svg>
+    </button>
+
+    <!-- Delete selected nodes/edges -->
+    <button
+      id="btn-delete-selected"
+      class="tool-btn tool-btn--label tool-btn--danger"
+      type="button"
+      title="Rimuovi elementi selezionati (Canc)"
+      aria-label="Rimuovi elementi selezionati"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 6h18"/>
+        <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+      </svg>
+      <span id="delete-selected-count">0</span>
+    </button>
+
+    <!-- Reset canvas -->
+    <button
+      id="btn-reset"
+      class="tool-btn tool-btn--danger"
+      type="button"
+      title="Reset canvas"
+      aria-label="Reset canvas"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+      </svg>
+    </button>
+  </header>
+
+  <!-- Cypher Query Popover -->
+  <section id="cypher-popover" class="floating-popover cypher-popover" role="dialog" aria-label="Query Cypher" hidden>
+    <div class="popover-head">
+      <span class="popover-head__title">Cypher (read-only)</span>
+      <button id="cypher-close" class="icon-btn" type="button" aria-label="Chiudi Cypher" title="Chiudi (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <textarea
+      id="cypher-input"
+      class="cypher-textarea"
+      rows="4"
+      spellcheck="false"
+      placeholder="MATCH p=(e:Entity)-[r]-(m) WHERE e.name = 'Anthropic' RETURN p LIMIT 25"
+      aria-label="Query Cypher"
+    ></textarea>
+    <div id="cypher-error" class="inline-error" role="alert" hidden></div>
+    <div class="cypher-actions">
+      <span class="cypher-hint">⌘/Ctrl + Invio</span>
+      <button id="cypher-run" class="primary-btn" type="button">Esegui</button>
+    </div>
+  </section>
+
+  <!-- Node Relations Expansion Popover (anchored to click / right-click coordinates) -->
+  <section id="relations-popover" class="floating-popover relations-popover" role="dialog" aria-label="Espandi relazioni" hidden>
+    <div class="popover-head">
+      <div class="relations-popover__node">
+        <span id="rel-pop-dot" class="kind-dot" aria-hidden="true"></span>
+        <span id="rel-pop-title" class="popover-head__title"></span>
+      </div>
+      <button id="rel-pop-close" class="icon-btn" type="button" aria-label="Chiudi menu relazioni" title="Chiudi (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="rel-pop-body" class="relations-list"></div>
+  </section>
+
+  <!-- Retractable Overlay Properties Panel (right) -->
+  <aside id="inspector-panel" class="inspector" aria-label="Proprietà nodo" hidden>
+    <!-- Compact header -->
+    <div class="inspector__header">
+      <div class="inspector__title-wrap">
+        <div class="inspector__overline">
+          <span id="insp-kind-dot" class="kind-dot" aria-hidden="true"></span>
+          <span id="insp-labels" class="inspector__labels"></span>
+        </div>
+        <h2 id="insp-title" class="inspector__title"></h2>
+      </div>
+      <div class="inspector__header-actions">
+        <div id="insp-pager" class="insp-pager" hidden>
+          <button id="insp-prev" class="insp-pager__btn" type="button" title="Nodo selezionato precedente" aria-label="Nodo precedente">&lt;</button>
+          <span id="insp-page-label" class="insp-pager__label">1/1</span>
+          <button id="insp-next" class="insp-pager__btn" type="button" title="Nodo selezionato successivo" aria-label="Nodo successivo">&gt;</button>
+        </div>
+        <button
+          id="insp-remove"
+          class="icon-btn icon-btn--danger"
+          type="button"
+          title="Rimuovi nodo dal canvas"
+          aria-label="Rimuovi nodo dal canvas"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M3 6h18"/>
+            <path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+            <path d="M10 11v6M14 11v6"/>
+          </svg>
+        </button>
+        <button
+          id="insp-minimize"
+          class="icon-btn"
+          type="button"
+          title="Minimizza pannello"
+          aria-label="Minimizza pannello"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="9 6 15 12 9 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact meta strip -->
+    <div class="inspector__meta">
+      <span id="insp-rel-count" class="inspector__meta-badge"></span>
+      <button id="insp-expand-btn" class="mini-action-btn" type="button" title="Espandi relazioni di questo nodo">
+        + Relazioni
+      </button>
+    </div>
+
+    <!-- Compact properties list -->
+    <div id="insp-props" class="inspector__props"></div>
+  </aside>
+
+  <!-- Minimized tab for the right properties panel -->
+  <button
+    id="inspector-tab"
+    class="inspector-tab"
+    type="button"
+    title="Riapri pannello proprietà"
+    aria-label="Riapri pannello proprietà"
+    hidden
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <polyline points="15 6 9 12 15 18"/>
+    </svg>
+    <span id="insp-tab-dot" class="kind-dot" aria-hidden="true"></span>
+    <span id="insp-tab-name" class="inspector-tab__name"></span>
+  </button>
+
+  <!-- Subtle bottom-left status chip -->
+  <div id="status-chip" class="status-chip" aria-live="polite">
+    <span id="status-counts">0 nodi · 0 archi</span>
+  </div>
+
+  <!-- Transient toast notifications -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Centered Native Modal for Long Properties / Chunk Text -->
+  <dialog id="prop-modal" class="prop-modal" aria-labelledby="modal-title">
+    <div class="prop-modal__surface">
+      <div class="prop-modal__header">
+        <div>
+          <div id="modal-subtitle" class="prop-modal__subtitle"></div>
+          <h3 id="modal-title" class="prop-modal__title"></h3>
+        </div>
+        <button id="modal-close-x" class="icon-btn" type="button" aria-label="Chiudi modale" title="Chiudi (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modal-meta" class="prop-modal__meta" hidden></div>
+      <div id="modal-body" class="prop-modal__body"></div>
+      <div class="prop-modal__footer">
+        <button id="modal-copy" class="secondary-btn" type="button">Copia testo</button>
+        <button id="modal-close-btn" class="primary-btn" type="button">Chiudi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/static/vendor/cytoscape.min.js"></script>
+  <script type="module" src="/static/ui.js"></script>
+</body>
+</html>

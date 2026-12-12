@@ -1,0 +1,50 @@
+{
+  "entity_types": [
+    {
+      "name": "Person",
+      "description": "Persone fisiche: dirigenti, fondatori, investitori, ricercatori, avvocati, giudici, politici."
+    },
+    {
+      "name": "Organization",
+      "description": "Aziende, startup, fondi di investimento, enti regolatori, tribunali, organizzazioni e testate."
+    },
+    {
+      "name": "Product",
+      "description": "Prodotti hardware o software, piattaforme, modelli AI, servizi digitali e videogiochi."
+    },
+    {
+      "name": "Location",
+      "description": "Paesi, città, regioni o giurisdizioni rilevanti per notizie di tecnologia ed economia."
+    },
+    {
+      "name": "Event",
+      "description": "Eventi specifici come processi, acquisizioni annunciate, conferenze, lanci di prodotto o crisi."
+    }
+  ],
+  "relation_types": [
+    {
+      "name": "EXECUTIVE_OF",
+      "description": "Una persona guida o ha un ruolo dirigenziale in un'organizzazione (CEO, presidente, dirigente)."
+    },
+    {
+      "name": "ACQUIRED",
+      "description": "Un'organizzazione ha acquisito o concordato di acquisire un'altra organizzazione o prodotto."
+    },
+    {
+      "name": "INVESTED_IN",
+      "description": "Un'organizzazione o persona ha investito capitali o finanziato un'altra organizzazione."
+    },
+    {
+      "name": "PARTNERED_WITH",
+      "description": "Due organizzazioni hanno stretto una partnership, un accordo commerciale o di distribuzione."
+    },
+    {
+      "name": "COMPETES_WITH",
+      "description": "Due organizzazioni o prodotti competono nello stesso mercato."
+    },
+    {
+      "name": "DEVELOPS",
+      "description": "Un'organizzazione sviluppa o gestisce un prodotto, modello AI o servizio."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+data/raw/
+.venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+neo4j_data/
+neo4j_logs/
+
+data/cache/*
+!data/cache/offline_responses.json
+!data/cache/README.md

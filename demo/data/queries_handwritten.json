@@ -1,0 +1,348 @@
+[
+  {
+    "query_id": "hw_0_01",
+    "question_type": "single_fact",
+    "query": "How much did Mistral AI raise in its seed funding round?",
+    "answer": "€105 million ($112 million)",
+    "evidence_list": [
+      {
+        "title": "There’s something going on with AI startups in France",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/09/theres-something-going-on-with-ai-startups-in-france/",
+        "fact": "And if you look at the founders of Mistral AI, the French AI startup working on open source large language models that raised a €105 million seed round ($112 million at today’s exchange rate), all three co-founders (Arthur Mensch, Timothée Lacroix and Guillaume Lample) previously worked at Google’s DeepMind or FAIR."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_0_02",
+    "question_type": "single_fact",
+    "query": "How much did Google spend in 2021 to make itself the default search engine across platforms?",
+    "answer": "$26.3 billion",
+    "evidence_list": [
+      {
+        "title": "More from the US v Google trial: vertical search, pre-installs and the case of Firefox/Yahoo",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/13/more-from-the-us-v-google-trial-vertical-search-pre-installs-and-the-case-of-firefox-yahoo/",
+        "fact": "In our last roundup, we learned how Google spent $26.3 billion in 2021 making itself the default search engine across platforms and how Google tried to have Chrome preinstalled on iPhones."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_0_03",
+    "question_type": "single_fact",
+    "query": "How much did Poolside raise in its recent seed round?",
+    "answer": "$126 million",
+    "evidence_list": [
+      {
+        "title": "There’s something going on with AI startups in France",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/09/theres-something-going-on-with-ai-startups-in-france/",
+        "fact": "Poolside, a company that recently raised a $126 million seed round, plans to use AI to make it drastically easier to write code."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_01",
+    "question_type": "chain_query",
+    "query": "Who has taken legal action against the AI lab created in 2021 by a group of about 15 engineers and scientists who left OpenAI?",
+    "answer": "Universal Music Group, Concord Music Group and ABKCO sued Anthropic over the alleged infringement of their copyrighted song lyrics.",
+    "evidence_list": [
+      {
+        "title": "How ego and fear fuelled the rise of artificial intelligence",
+        "source": "The Age",
+        "category": "business",
+        "url": "https://www.theage.com.au/business/entrepreneurship/how-ego-and-fear-fuelled-the-rise-of-artificial-intelligence-20231205-p5ep7j.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "fact": "In 2021, the group of about 15 engineers and scientists created a new lab called Anthropic."
+      },
+      {
+        "title": "NMPA: Generative AI is ‘the greatest risk to the human creative class that has ever existed’",
+        "source": "Music Business Worldwide",
+        "category": "business",
+        "url": "https://www.musicbusinessworldwide.com/nmpa-generative-ai-is-the-greatest-risk-to-the-human-creative-class-that-has-ever-existed/",
+        "fact": "One such lawsuit was filed by Universal Music Group, Concord Music Group and ABKCO against AI developer Anthropic, seeking potentially tens of millions of dollars for the alleged “systematic and widespread infringement of their copyrighted song lyrics.”"
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_02",
+    "question_type": "chain_query",
+    "query": "Why did the video game publisher that Microsoft bought for $69 billion come up in the Epic v. Google trial?",
+    "answer": "Google allegedly paid Activision Blizzard $360 million to keep it from opening an app store that could compete with Google Play.",
+    "evidence_list": [
+      {
+        "title": "Microsoft Activision: What does deal mean for gamers?",
+        "source": "BBC News - Technology",
+        "category": "technology",
+        "url": "https://www.bbc.co.uk/news/technology-67066870?at_medium=RSS&at_campaign=KARANGA",
+        "fact": "Microsoft has sealed its long-awaited deal for Activision Blizzard, and it's paid $69bn (£56bn) for the privilege."
+      },
+      {
+        "title": "The Epic v. Google trial may come down to simple v. complicated",
+        "source": "The Verge",
+        "category": "technology",
+        "url": "https://www.theverge.com/2023/11/7/23949849/epic-google-trial-day-one-recap-summary",
+        "fact": "That $360 million, for instance, refers to an alleged payment that kept Activision from opening an app store that could compete with Google Play."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_03",
+    "question_type": "chain_query",
+    "query": "Who founded the robot maker that is now a subsidiary of carmaker Hyundai, and in what year?",
+    "answer": "Marc Raibert founded Boston Dynamics in 1992.",
+    "evidence_list": [
+      {
+        "title": "Robot startups see huge market in replacing human workers: 'We can sell millions of humanoids, billions maybe'",
+        "source": "Fortune",
+        "category": "business",
+        "url": "https://fortune.com/2023/11/05/when-will-robots-replace-humans-startups-elon-musk-humanoids-optimus/",
+        "fact": "Boston Dynamics, now a subsidiary of carmaker Hyundai, experimented with building a humanoid that could handle boxes."
+      },
+      {
+        "title": "A tale of two research institutes",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/10/01/a-tale-of-two-research-institutes/",
+        "fact": "Raibert would found Boston Dynamics in 1992, handing the Leg Lab keys over to Pratt three years later."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_04",
+    "question_type": "chain_query",
+    "query": "Which company's assets were taken over by the logistics firm that bought Deliverr from Shopify?",
+    "answer": "Convoy: it shut down and its assets were taken over by Flexport.",
+    "evidence_list": [
+      {
+        "title": "The inside story of Dave Clark's tumultuous last days at Flexport",
+        "source": "Cnbc | World Business News Leader",
+        "category": "business",
+        "url": "https://www.cnbc.com/2023/10/02/the-inside-story-of-dave-clarks-tumultuous-last-days-at-flexport.html",
+        "fact": "Buying Deliverr was meant to be the first step in turning Flexport into a more full-scale logistics service for its customers."
+      },
+      {
+        "title": "Uber’s Q3 numbers include impressive profitability gains, slower-than-expected growth",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/07/ubers-q3-numbers-profitability-gains/",
+        "fact": "In Convoy’s case, the business was forced to shut down with its assets gobbled up by Flexport."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_05",
+    "question_type": "chain_query",
+    "query": "Which company did the music group led by YouTube's former Chief Business Officer take a majority stake in?",
+    "answer": "10K Projects: Warner Music Group, led by Robert Kyncl, acquired 51% of it.",
+    "evidence_list": [
+      {
+        "title": "Warner Music Group boss Robert Kyncl on AI, why labels still exist, and 2 other things we learned from his Q&A at the Code Conference",
+        "source": "Music Business Worldwide",
+        "category": "business",
+        "url": "https://www.musicbusinessworldwide.com/warner-music-group-boss-robert-kyncl-on-ai-why-labels-still-exist-and-2-other-things-we-learned-from-his-qa-at-the-code-conference/",
+        "fact": "In recent months, Warner Music Group CEO Robert Kyncl has been keeping a close eye on AI in the music industry – not surprising, given that he came to the music biz from ‘Big Tech’, namely YouTube, where he was Chief Business Officer."
+      },
+      {
+        "title": "Michelle Jubelirer on Ice Spice, The Beatles, and reinventing Capitol Music Group: ‘I don’t think any label group has been able to turn things around as quickly as my team and I have done in less than two years.’",
+        "source": "Music Business Worldwide",
+        "category": "business",
+        "url": "https://www.musicbusinessworldwide.com/michelle-jubelirer-on-ice-spice-the-beatles-and-reinventing-capitol/",
+        "fact": "Partners of CMG have made their own headlines in the past 12 months, too: Quality Control – which inked that JV with Motown back in 2015 – was sold to the Scooter Braun-led HYBE America for $300 million in February; Elliot Grainge’s 10K Projects – with whom CMG partners for Ice Spice – was 51%-acquired by Warner Music Group in September."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_06",
+    "question_type": "chain_query",
+    "query": "Who has sued the AI company that Ed Newton-Rex quit over its position on fair use?",
+    "answer": "Getty Images sued Stability AI over Stable Diffusion's use of copyrighted materials.",
+    "evidence_list": [
+      {
+        "title": "Sony Music’s artists aren’t involved in YouTube’s new voice-cloning AI experiment. Not unrelated: Google’s recent filing with the US Copyright Office.",
+        "source": "Music Business Worldwide",
+        "category": "business",
+        "url": "https://www.musicbusinessworldwide.com/sony-musics-artists-arent-involved-in-youtubes-new-cloned-voice-ai-experiment-not-unrelated-googles-recent-filing-with-the-us-copyright-office/",
+        "fact": "You may have read on MBW last week that Ed Newton-Rex – a generative AI pioneer, but also a published composer – decided to quit his role at Stability AI over concerns over the company’s position on “fair use” within its own recent US Copyright Office filing."
+      },
+      {
+        "title": "How OpenAI's ChatGPT has changed the world in just a year",
+        "source": "Engadget",
+        "category": "technology",
+        "url": "https://www.engadget.com/how-openais-chatgpt-has-changed-the-world-in-just-a-year-140050053.html?src=rss",
+        "fact": "Much in the same manner that Getty Images sued Stability AI for Stable Diffusion’s obvious leverage of copyrighted materials, stand-up comedian and author Sara Silverman brought suit against OpenAI with allegations that its “Book2” dataset illegally included her copyrighted works."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_07",
+    "question_type": "chain_query",
+    "query": "Which companies have been backed by the investment firm founded by Larry Fink?",
+    "answer": "BlackRock backed WeWork, Hipgnosis Songs Fund, Revel and Scalable Capital.",
+    "evidence_list": [
+      {
+        "title": "Japan’s prime minister Kishida says: ‘reassess our economy’",
+        "source": "Financial Times",
+        "category": "business",
+        "url": "https://www.ft.com/content/40225f2c-e10f-47b3-a3ce-cdf9b15d66b3",
+        "fact": "So, this week, prime minister Fumio Kishida will make his strongest ever push for a bet on Asia’s biggest advanced economy — as BlackRock founder Larry Fink, and other heads of global funds, gather in Tokyo for a series of events to attract investment."
+      },
+      {
+        "title": "OpenAI hosts a dev day, TechCrunch reviews the M3 iMac and MacBook Pro, and Bumble gets a new CEO",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/11/openai-hosts-a-dev-day-techcrunch-reviews-the-m3-imac-and-macbook-air-and-bumble-gets-a-new-ceo/",
+        "fact": "WeWork goes bust: As predicted, flexible office-space firm WeWork has filed for Chapter 11 bankruptcy protection, listing over $18.6 billion of debt in a remarkable collapse for the once high-flying startup co-founded by Adam Neumann and bankrolled by SoftBank, BlackRock and Goldman Sachs."
+      },
+      {
+        "title": "Hipgnosis Songs Fund’s board is concerned over Citrin Cooperman’s latest valuation of the company. What’s it going to do about it?",
+        "source": "Music Business Worldwide",
+        "category": "business",
+        "url": "https://www.musicbusinessworldwide.com/hipgnosis-songs-funds-board-is-concerned-over-citrin-coopermans-latest-valuation-of-the-company-whats-it-going-to-do-about-it/",
+        "fact": "Yet, amongst all of the noise, what will likely most interest HSF’s investors (including the likes of Investec Wealth & Investment, Aviva Investors, and BlackRock) is the ongoing underlying commercial performance of the firm’s copyrights."
+      },
+      {
+        "title": "The small and affordable EVs we lost in 2023",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/12/19/the-small-and-affordable-evs-we-lost-in-2023/",
+        "fact": "Revel mopeds Revel — the Blackrock- and Shell-backed moped-sharing business — dumped its two-wheeled EVs this year in favor of regular-old electric cars."
+      },
+      {
+        "title": "European neobroker Scalable Capital raises $65M on a flat $1.4B valuation",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/12/06/european-neobroker-scalable-capital-raises-65m-on-a-flat-1-4b-valuation/",
+        "fact": "This was the same valuation Scalable Capital had the last time it raised money — $180 million in 2021, a round led by Tencent, with BlackRock, HV and Tengelmann participating."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_08",
+    "question_type": "chain_query",
+    "query": "Besides OpenAI, which startup has been funded by the man who sold LinkedIn to Microsoft?",
+    "answer": "Manara, a social impact startup funded by Reid Hoffman among others.",
+    "evidence_list": [
+      {
+        "title": "How ego and fear fuelled the rise of artificial intelligence",
+        "source": "The Age",
+        "category": "business",
+        "url": "https://www.theage.com.au/business/entrepreneurship/how-ego-and-fear-fuelled-the-rise-of-artificial-intelligence-20231205-p5ep7j.html?ref=rss&utm_medium=rss&utm_source=rss_business",
+        "fact": "Microsoft had bought LinkedIn from Hoffman, an OpenAI board member."
+      },
+      {
+        "title": "Palestine’s growing tech industry has been literally blown apart by Israel’s war on Hamas",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/10/14/palestine-tech-industry-hamas-israel-war/",
+        "fact": "Iliana Montauk, co-founder and CEO of Manara — a social impact startup funded by Y Combinator, Seedcamp, Reid Hoffman, Eric Ries, Marc Benioff, Paul Graham, and Jessica Livingston, among others — told TechCrunch via email that connectivity has decreased significantly in the past 24 hours."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_09",
+    "question_type": "chain_query",
+    "query": "Which federal agency is looking into the self-driving car company co-founded by Kyle Vogt?",
+    "answer": "The National Highway Traffic Safety Administration (NHTSA) opened an investigation into Cruise.",
+    "evidence_list": [
+      {
+        "title": "Cruise hits the brakes on driverless, UAW makes progress and more EV backpedaling",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/10/30/cruise-hits-the-brakes-on-driverless-uaw-makes-progress-and-more-ev-backpedaling/",
+        "fact": "That decision was surprising to me based on how sources had described an all-hands meeting earlier in the week that was led by co-founder and CEO Kyle Vogt."
+      },
+      {
+        "title": "Tesla ‘digs its own grave with the Cybertruck,’ Convoy collapses and Rivian scores a win at Rebelle",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/10/22/tesla-digs-its-own-grave-with-the-cybertruck-convoy-collapses-and-rivian-scores-a-win-at-rebelle/",
+        "fact": "Speaking of Cruise, the National Highway Traffic Safety Administration (NHTSA) has opened an investigation into the GM subsidiary’s AV system following several incidents involving pedestrians in San Francisco."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_10",
+    "question_type": "chain_query",
+    "query": "What did the video streaming site co-founded by the man OpenAI appointed as interim CEO launch for its creators in June?",
+    "answer": "Twitch launched the Partner Plus program, a 70/30 subscription revenue split on the first $100,000 a creator makes per year.",
+    "evidence_list": [
+      {
+        "title": "A timeline of Sam Altman’s firing from OpenAI — and the fallout",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/18/a-timeline-of-sam-altmans-firing-from-openai-and-the-fallout/",
+        "fact": "As the search for a new permanent CEO continues, OpenAI has appointed Emmett Shear, the co-founder of video streaming site Twitch, as interim CEO — replacing Murati."
+      },
+      {
+        "title": "Twitch’s money guy talks about the revenue split controversy and its monetization long game",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/10/26/twitch-mike-minton-chief-monetization-officer-twitchcon-2023-partner-plus-revenue-split/",
+        "fact": "In June, Twitch launched the Partner Plus program, a new monetization tier that would grant eligible creators a 70/30 subscription revenue split on the first $100,000 they make per year."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_3_11",
+    "question_type": "chain_query",
+    "query": "Which companies have been acquired by the firm whose CEO is the founder of WordPress?",
+    "answer": "Automattic, led by Matt Mullenweg, acquired Texts.com and WooCommerce.",
+    "evidence_list": [
+      {
+        "title": "X plans to use payment, phone and ID verification to stop bots, in addition to the new $1/yr fee",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/10/18/x-plans-to-use-payment-phone-and-id-verification-to-stop-bots-in-addition-to-the-new-1-yr-fee/",
+        "fact": "But while critics, including WordPress founder Matt Mullenweg, have suggested that fees alone will not stymie the efforts of determined spammers, an X engineer took to the platform to explain that the nominal $1 per year fee was not the only tool X planned to use to deal with its bot problem."
+      },
+      {
+        "title": "The best apps and tools for managing your money online",
+        "source": "The Verge",
+        "category": "technology",
+        "url": "https://www.theverge.com/2023/11/12/23955681/best-apps-online-budget-money-mint-ynab-copilot-steam-deck-humane-ai",
+        "fact": "Matt Mullenweg, the CEO of Automattic (which owns Tumblr), spent a bunch of time this week answering people’s questions about the future of Tumblr, and it paints a sad but interesting picture of what it really takes to build a better social network."
+      },
+      {
+        "title": "Beeper reversed engineered iMessage to bring blue bubble texts to Android users",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/12/05/beeper-reversed-engineered-imessage-to-bring-blue-bubble-texts-to-android-users/",
+        "fact": "Beeper Mini is competitively priced at $1.99 per month, with a seven-day free trial, compared with $15 per month for the recently acquired competitor Texts.com bought by Automattic."
+      },
+      {
+        "title": "Deft is building e-commerce search to help you find the right product quickly",
+        "source": "TechCrunch",
+        "category": "technology",
+        "url": "https://techcrunch.com/2023/11/03/deft-is-building-e-commerce-search-to-help-you-find-the-right-product-quickly/",
+        "fact": "Adii Pienaar, another investor, and co-founder of WooCommerce, which was acquired by Automattic, told TechCrunch over a call that he sees Deft as solving user experience problems."
+      }
+    ]
+  },
+  {
+    "query_id": "hw_4_01",
+    "question_type": "counting_query",
+    "query": "Which organizations in the knowledge graph have both received investments and faced lawsuits or investigations?",
+    "answer": "Computed dynamically via Cypher on Neo4j.",
+    "cypher_gold": "MATCH (o:Organization) WHERE (()-[:INVESTED_IN]->(o)) AND ((o)-[:SUED_BY|INVESTIGATED_BY]->()) RETURN DISTINCT o.name AS organization ORDER BY organization;",
+    "evidence_list": []
+  },
+  {
+    "query_id": "hw_4_02",
+    "question_type": "counting_query",
+    "query": "Which companies acquired by another organization are mentioned in at least 3 articles of the archive, and in how many?",
+    "answer": "Computed dynamically via Cypher on Neo4j.",
+    "cypher_gold": "MATCH (:Organization)-[:ACQUIRED]->(target:Organization) MATCH (c:Chunk)-[:MENTIONS]->(target) WITH target, count(DISTINCT c.doc_id) AS articles WHERE articles >= 3 RETURN DISTINCT target.name AS target, articles ORDER BY articles DESC, target;",
+    "evidence_list": []
+  },
+  {
+    "query_id": "hw_4_03",
+    "question_type": "counting_query",
+    "query": "Which investors invested in more than one organization in the archive?",
+    "answer": "Computed dynamically via Cypher on Neo4j.",
+    "cypher_gold": "MATCH (inv:Entity)-[:INVESTED_IN]->(org:Organization) WITH inv, collect(DISTINCT org.name) AS portfolio WHERE size(portfolio) > 1 RETURN inv.name AS investor, size(portfolio) AS count, portfolio ORDER BY count DESC, investor;",
+    "evidence_list": []
+  }
+]
