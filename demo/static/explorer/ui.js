@@ -14,6 +14,7 @@ const KIND_COLORS = {
   Document: "#334155",
   Chunk: "#D97706",
   Entity: "#475569",
+  Relation: "#1D4ED8",
 };
 
 const dom = {
@@ -178,10 +179,10 @@ function handleSelectionChange(counts) {
   dom.btnDeleteSelected.hidden = total === 0;
   dom.deleteSelectedCount.textContent = String(total);
 
-  const selectedNodes = graph.getSelectedNodes();
-  state.selectedNodesList = selectedNodes;
+  const selectedItems = graph.getSelectedItems();
+  state.selectedNodesList = selectedItems;
 
-  if (selectedNodes.length === 0) {
+  if (selectedItems.length === 0) {
     state.inspectedIndex = 0;
     updateInspectorPager();
     handleNodeSelect(null);
@@ -190,12 +191,12 @@ function handleSelectionChange(counts) {
 
   let idx = 0;
   if (state.selectedNode) {
-    const existingIdx = selectedNodes.findIndex((n) => n.id === state.selectedNode.id);
+    const existingIdx = selectedItems.findIndex((n) => n.id === state.selectedNode.id);
     if (existingIdx !== -1) idx = existingIdx;
   }
   state.inspectedIndex = idx;
   updateInspectorPager();
-  handleNodeSelect(selectedNodes[idx]);
+  handleNodeSelect(selectedItems[idx]);
 }
 
 function cycleInspectedNode(delta) {
@@ -923,8 +924,14 @@ function renderInspector(nodeDto) {
   dom.inspTabDot.style.backgroundColor = color;
   dom.inspTabName.textContent = displayName;
 
-  const relCount = typeof nodeDto.rel_count === "number" ? nodeDto.rel_count : 0;
-  dom.inspRelCount.textContent = `${relCount} ${relCount === 1 ? "relazione" : "relazioni"} su Neo4j`;
+  const isEdge = nodeDto.itemType === "edge";
+  dom.inspExpandBtn.hidden = isEdge;
+  if (isEdge) {
+    dom.inspRelCount.textContent = `Relazione · ${nodeDto.rel_type || ""}`;
+  } else {
+    const relCount = typeof nodeDto.rel_count === "number" ? nodeDto.rel_count : 0;
+    dom.inspRelCount.textContent = `${relCount} ${relCount === 1 ? "relazione" : "relazioni"} su Neo4j`;
+  }
 
   dom.inspProps.replaceChildren();
   const props = nodeDto.props && typeof nodeDto.props === "object" ? nodeDto.props : {};
@@ -941,7 +948,9 @@ function renderInspector(nodeDto) {
   }
 
   // Prioritize human-meaningful keys first for compact scannability
-  const priority = ["name", "type", "title", "source", "published_at", "date", "url", "aliases", "text", "doc_freq", "id"];
+  const priority = isEdge
+    ? ["fact", "count", "source_kind", "target_kind", "chunk_ids", "id"]
+    : ["name", "type", "title", "source", "published_at", "date", "url", "aliases", "text", "doc_freq", "id"];
   entries.sort(([a], [b]) => {
     const ia = priority.indexOf(a);
     const ib = priority.indexOf(b);
@@ -1076,9 +1085,14 @@ function buildExpandablePreview(nodeDto, key, previewText, fullText) {
 
 dom.inspRemove.addEventListener("click", () => {
   if (!state.selectedNode) return;
-  const nodeId = state.selectedNode.id;
-  graph.removeNode(nodeId);
-  if (state.relPopoverNode && state.relPopoverNode.id === nodeId) {
+  const item = state.selectedNode;
+  if (item.itemType === "edge") {
+    graph.removeEdge(item.id);
+    handleNodeSelect(null);
+    return;
+  }
+  graph.removeNode(item.id);
+  if (state.relPopoverNode && state.relPopoverNode.id === item.id) {
     closeRelationsPopover();
   }
   handleNodeSelect(null);

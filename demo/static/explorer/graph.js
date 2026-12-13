@@ -374,6 +374,8 @@ export function createGraphController({
 
   /** @type {Map<string, object>} */
   const nodeDtoMap = new Map();
+  /** @type {Map<string, object>} */
+  const edgeDtoMap = new Map();
   /** @type {Map<string, HTMLButtonElement>} */
   const badgeElements = new Map();
 
@@ -502,6 +504,19 @@ export function createGraphController({
         },
       },
       {
+        selector: 'edge.inspected',
+        style: {
+          'line-color': '#1d4ed8',
+          'target-arrow-color': '#1d4ed8',
+          width: 3.4,
+          color: '#1e3a8a',
+          'underlay-color': '#2563eb',
+          'underlay-padding': 4,
+          'underlay-opacity': 0.25,
+          'z-index': 30,
+        },
+      },
+      {
         selector: 'core',
         style: {
           'selection-box-color': '#2563eb',
@@ -566,6 +581,29 @@ export function createGraphController({
     return { nodes, edges, total: nodes + edges };
   }
 
+  function buildEdgeInspectorDto(edge) {
+    const eid = edge.id();
+    const stored = edgeDtoMap.get(eid) || {};
+    const srcId = String(stored.source ?? edge.source().id());
+    const tgtId = String(stored.target ?? edge.target().id());
+    const edgeType = String(stored.type ?? edge.data('type') ?? '');
+    const srcName = nodeDtoMap.get(srcId)?.display_name || srcId;
+    const tgtName = nodeDtoMap.get(tgtId)?.display_name || tgtId;
+    const props = stored.props || edge.data('props') || {};
+    return {
+      itemType: 'edge',
+      id: eid,
+      kind: 'Relation',
+      rel_type: edgeType,
+      source: srcId,
+      target: tgtId,
+      labels: ['Relation', edgeType],
+      display_name: `${srcName} → ${tgtName}`,
+      rel_count: null,
+      props: typeof props === 'object' && props !== null ? { ...props } : {},
+    };
+  }
+
   function getSelectedNodes() {
     if (destroyed) return [];
     return cy
@@ -574,12 +612,25 @@ export function createGraphController({
       .filter(Boolean);
   }
 
-  function setInspectedNode(nodeId) {
+  function getSelectedItems() {
+    if (destroyed) return [];
+    const items = [];
+    for (const n of cy.nodes(':selected')) {
+      const dto = nodeDtoMap.get(n.id());
+      if (dto) items.push({ itemType: 'node', ...dto });
+    }
+    for (const e of cy.edges(':selected')) {
+      items.push(buildEdgeInspectorDto(e));
+    }
+    return items;
+  }
+
+  function setInspectedNode(elementId) {
     if (destroyed) return;
     cy.batch(() => {
-      cy.nodes('.inspected').removeClass('inspected');
-      if (nodeId != null) {
-        const target = cy.getElementById(String(nodeId));
+      cy.elements('.inspected').removeClass('inspected');
+      if (elementId != null) {
+        const target = cy.getElementById(String(elementId));
         if (target.nonempty()) {
           target.addClass('inspected');
         }
@@ -606,7 +657,14 @@ export function createGraphController({
     lastClickedNodeId = node.id();
     const dto = nodeDtoMap.get(node.id());
     if (dto && typeof onNodeSelect === 'function') {
-      onNodeSelect(dto);
+      onNodeSelect({ itemType: 'node', ...dto });
+    }
+  });
+
+  // Left-click on edge -> inspect edge properties.
+  cy.on('tap', 'edge', (evt) => {
+    if (typeof onNodeSelect === 'function') {
+      onNodeSelect(buildEdgeInspectorDto(evt.target));
     }
   });
 
@@ -910,6 +968,14 @@ export function createGraphController({
         }
         seenEdgeIds.add(edgeId);
         const edgeType = String(rawEdge.type ?? '');
+        const edgeProps = rawEdge.props && typeof rawEdge.props === 'object' ? rawEdge.props : {};
+        edgeDtoMap.set(edgeId, {
+          id: edgeId,
+          source: sourceId,
+          target: targetId,
+          type: edgeType,
+          props: edgeProps,
+        });
         edgesToAdd.push({
           group: 'edges',
           data: {
@@ -917,7 +983,7 @@ export function createGraphController({
             source: sourceId,
             target: targetId,
             type: edgeType,
-            props: rawEdge.props && typeof rawEdge.props === 'object' ? rawEdge.props : {},
+            props: edgeProps,
           },
           classes: STRUCTURAL_EDGE_TYPES.has(edgeType) ? 'structural' : '',
         });
@@ -1084,14 +1150,33 @@ export function createGraphController({
     const node = cy.getElementById(id);
     if (node.empty()) return false;
 
+    const connectedIds = node.connectedEdges().map((e) => e.id());
     cy.batch(() => {
       node.remove();
     });
 
     nodeDtoMap.delete(id);
+    for (const eid of connectedIds) {
+      edgeDtoMap.delete(eid);
+    }
     removeBadgeElement(id);
 
     // Recompute badges immediately so neighbor nodes regain `+` if they now have missing edges.
+    syncBadgesNow();
+    emitCanvasChange();
+    return true;
+  }
+
+  function removeEdge(edgeId) {
+    if (destroyed || edgeId == null) return false;
+    const id = String(edgeId);
+    const edge = cy.getElementById(id);
+    if (edge.empty()) return false;
+
+    cy.batch(() => {
+      edge.remove();
+    });
+    edgeDtoMap.delete(id);
     syncBadgesNow();
     emitCanvasChange();
     return true;
@@ -1103,6 +1188,7 @@ export function createGraphController({
       cy.elements().remove();
     });
     nodeDtoMap.clear();
+    edgeDtoMap.clear();
     for (const btn of badgeElements.values()) {
       btn.remove();
     }
@@ -1310,6 +1396,9 @@ export function createGraphController({
         nodeDtoMap.delete(nid);
         removeBadgeElement(nid);
       }
+      for (const e of selectedEdges) {
+        edgeDtoMap.delete(e.id());
+      }
       selectedNodes.remove();
       selectedEdges.remove();
     });
@@ -1343,6 +1432,7 @@ export function createGraphController({
   return {
     mergeGraph,
     removeNode,
+    removeEdge,
     removeSelected,
     clear,
     setPhysicsLocked,
@@ -1354,6 +1444,7 @@ export function createGraphController({
     deselectSameKind,
     getSelectionCounts,
     getSelectedNodes,
+    getSelectedItems,
     setInspectedNode,
     getPresentEdgeIdsForNode,
     getAllPresentEdgeIds,
